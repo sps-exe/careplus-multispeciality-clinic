@@ -1,44 +1,31 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { SectionHeading } from "@/components/blocks";
-import { clinicData } from "@/lib/clinic-data";
+import { Timetable } from "@/components/doors";
+import { contact } from "@/lib/clinic-data";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Hours and map" };
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-[1300px] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-[36px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-10">
-          <SectionHeading as="h1" eyebrow="Contact" title="Easy ways for patients to reach CarePlus." />
-          <div className="mt-6 space-y-4 text-sm leading-7 text-slate-600">
-            <p>{clinicData.address}</p>
-            <p>Phone: {clinicData.phone}</p>
-            <p>Email: {clinicData.email}</p>
-            <p>Open: {clinicData.hours}</p>
-          </div>
-          <div className="mt-6 overflow-hidden rounded-[24px] bg-slate-100">
-            <div className="relative aspect-[16/10]">
-              <Image
-                src={clinicData.images.bedside}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 30vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+    <main className="page section">
+      <h1 className="title">Hours and map</h1>
+      <p className="lead">Open Monday to Saturday, 9 AM to 8 PM. Closed on Sunday.</p>
+      <Timetable />
+      <div className="faq">
+        <div>
+          <h2>Where</h2>
+          <p>{contact.place}. A made-up clinic has no street address, so the map opens on the city.</p>
+          <a href={contact.map} className="button mt-4">
+            Open in Google Maps
+          </a>
         </div>
-        <div className="rounded-[36px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-10">
-          <SectionHeading eyebrow="Google Maps" title={clinicData.address} />
-          <div className="mt-6 overflow-hidden rounded-[24px] bg-slate-100">
-            <iframe
-              title="Map of Kanpur"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(clinicData.address)}&output=embed`}
-              className="h-[420px] w-full border-0"
-              loading="lazy"
-            />
-          </div>
+        <div>
+          <h2>Phone and email</h2>
+          <p>
+            {contact.phone}
+            <br />
+            <span className="break-all">{contact.email}</span>
+          </p>
+          <p className="small mt-2">Both are placeholders and reach nobody.</p>
         </div>
       </div>
     </main>

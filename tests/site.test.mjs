@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import unsplashLoader from "../src/lib/unsplash-loader.ts";
 
 const out = path.join(import.meta.dirname, "..", "out");
 const base = process.env.BASE_PATH || "";
@@ -34,14 +33,14 @@ test("local links and assets exist, with the same letter case", () => {
 test("every page says the clinic is fictional and has no call or email links", () => {
   for (const page of pages) {
     const html = readFileSync(path.join(out, page), "utf8");
-    assert.match(html, /CarePlus is a fictional clinic: its doctor, reviews, numbers and contact/, page);
+    assert.match(html, /CarePlus is a fictional clinic\. Its doctors, hours, fees/, page);
     assert.doesNotMatch(html, /href="(tel|mailto):/, page);
   }
 });
 
-test("photos are requested at the size the page needs", () => {
-  assert.equal(
-    unsplashLoader({ src: "photo-1", width: 640 }),
-    "https://images.unsplash.com/photo-1?auto=format&fit=crop&q=75&w=640"
-  );
+test("fonts and photos come from this site", () => {
+  for (const page of pages) {
+    const html = readFileSync(path.join(out, page), "utf8");
+    assert.doesNotMatch(html, /<(?:img|script|iframe|link)[^>]+(?:src|href)="https?:/, page);
+  }
 });

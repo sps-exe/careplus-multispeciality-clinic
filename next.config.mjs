@@ -9,10 +9,8 @@ const nextConfig = {
   trailingSlash: true,
   // GitHub Pages serves the site from /<repository>; the deploy workflow sets this.
   basePath: process.env.BASE_PATH || "",
-  images: {
-    loader: "custom",
-    loaderFile: "./src/lib/unsplash-loader.ts"
-  }
+  // The photos are small files in the repository; there is no server to resize them.
+  images: { unoptimized: true }
 };
 
 export default nextConfig;
