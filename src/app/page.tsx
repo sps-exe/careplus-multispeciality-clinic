@@ -1,30 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppointmentCard, SectionHeading, TestimonialCard } from "@/components/blocks";
+import { AppointmentForm } from "@/components/appointment-form";
+import { SectionHeading, TestimonialCard } from "@/components/blocks";
 import { clinicData } from "@/lib/clinic-data";
 
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
       <section className="rounded-[36px] bg-white p-4 shadow-[0_24px_80px_rgba(15,23,42,0.08)] sm:p-6 lg:p-8">
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="relative min-h-[500px] sm:min-h-[680px] overflow-hidden rounded-[32px]">
+        <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
+          <div className="relative flex min-h-[500px] items-end overflow-hidden sm:min-h-[680px] rounded-[32px]">
             <Image
-              src={clinicData.heroImage}
-              alt="Modern clinic reception"
+              src={clinicData.images.hero}
+              alt=""
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 70vw"
+              sizes="(max-width: 1280px) 100vw, 60vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(15,23,42,.62),rgba(15,23,42,.28)_44%,rgba(37,99,235,.12))]" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10">
+            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(15,23,42,.72),rgba(15,23,42,.5)_50%,rgba(37,99,235,.12))]" />
+            <div className="relative w-full p-6 sm:p-8 lg:p-10">
               <div className="max-w-2xl">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-sm text-white backdrop-blur">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                   4.9 Average Rating • Same-day appointments available
                 </div>
-                <h1 className="max-w-2xl font-[family-name:var(--font-poppins)] text-4xl font-semibold leading-[1.1] text-white sm:text-6xl lg:text-7xl">
+                <h1 className="max-w-2xl font-[family-name:var(--font-poppins)] text-4xl font-semibold leading-[1.1] text-white sm:text-6xl">
                   Quality Healthcare for Your Entire Family
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-7 text-slate-100 sm:text-lg">
@@ -33,7 +34,7 @@ export default function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href="/appointments"
-                    className="flex w-full sm:w-auto justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3 text-center text-sm font-medium text-white shadow-lg shadow-blue-600/30 transition hover:scale-[1.01]"
+                    className="flex w-full sm:w-auto justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-6 py-3 text-center text-sm font-medium text-white shadow-lg shadow-blue-600/30 transition hover:scale-[1.01]"
                   >
                     Book Appointment
                   </Link>
@@ -49,7 +50,7 @@ export default function HomePage() {
             <div className="hidden lg:block absolute right-5 top-5 w-[320px] rounded-[28px] bg-white/92 p-4 shadow-xl backdrop-blur">
               <div className="text-xs font-medium uppercase tracking-[0.24em] text-slate-500">Clinic Support</div>
               <div className="mt-3 flex items-center gap-3">
-                <div className="flex -space-x-2">
+                <div className="flex -space-x-1">
                   {["Dr", "Team", "Care"].map((item) => (
                     <div
                       key={item}
@@ -63,12 +64,12 @@ export default function HomePage() {
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {[
-                  clinicData.aboutPrimaryImage,
-                  clinicData.aboutSecondaryImage,
-                  clinicData.aboutAccentImage
+                  clinicData.images.consultation,
+                  clinicData.images.team,
+                  clinicData.images.bedside
                 ].map((image) => (
                   <div key={image} className="relative aspect-square overflow-hidden rounded-2xl">
-                    <Image src={image} alt="Clinic preview" fill sizes="96px" className="object-cover" />
+                    <Image src={image} alt="" fill sizes="96px" className="object-cover" />
                   </div>
                 ))}
               </div>
@@ -102,7 +103,7 @@ export default function HomePage() {
                   { label: "Consultation", value: "Quick Booking" }
                 ].map((item) => (
                   <div key={item.label} className="rounded-3xl bg-white p-4 shadow-sm">
-                    <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{item.label}</div>
+                    <div className="text-xs text-slate-500">{item.label}</div>
                     <div className="mt-2 text-sm font-semibold text-slate-900">{item.value}</div>
                   </div>
                 ))}
@@ -124,14 +125,11 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-4 md:items-center">
           {clinicData.stats.map((stat) => (
             <div key={stat.label} className="border-b border-white/10 pb-4 md:border-b-0 md:border-r md:border-white/10 md:pr-6 md:last:border-r-0">
-              <div className="font-[family-name:var(--font-poppins)] text-4xl font-semibold">{stat.value}</div>
+              <div className="font-[family-name:var(--font-poppins)] text-4xl font-semibold md:text-3xl lg:text-4xl">{stat.value}</div>
               <div className="mt-2 text-sm text-white/80">{stat.label}</div>
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75">
-          Built for families in Kanpur with a calm, trustworthy look and a straightforward appointment experience.
-        </p>
       </section>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
@@ -157,8 +155,8 @@ export default function HomePage() {
         <div className="rounded-[32px] bg-[#eff6ff] p-6 shadow-[0_20px_60px_rgba(37,99,235,0.08)] lg:p-8">
           <SectionHeading eyebrow="Clinician-led care" title="Personalized treatment plans for every family member." />
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <FeatureImageCard title="Doctor consultation room" src={clinicData.aboutPrimaryImage} />
-            <FeatureImageCard title="Healthcare team" src={clinicData.aboutSecondaryImage} />
+            <FeatureImageCard title="Doctor consultation" src={clinicData.images.consultation} />
+            <FeatureImageCard title="Healthcare team" src={clinicData.images.team} />
           </div>
         </div>
       </section>
@@ -174,7 +172,7 @@ export default function HomePage() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-slate-100">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
@@ -208,8 +206,8 @@ export default function HomePage() {
         <div className="rounded-[32px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-8">
           <SectionHeading eyebrow="Doctors" title="Experienced, approachable, and patient-focused." />
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <DoctorCard name="Dr. Arjun Mehta" role="Founder & Internal Medicine" image={clinicData.founderImage} />
-            <DoctorCard name="Care Team" role="Specialist consultation support" image={clinicData.aboutSecondaryImage} />
+            <DoctorCard name="Dr. Arjun Mehta" role="Founder & Internal Medicine" image={clinicData.images.room} />
+            <DoctorCard name="Care Team" role="Specialist consultation support" image={clinicData.images.team} />
           </div>
         </div>
       </section>
@@ -219,34 +217,31 @@ export default function HomePage() {
           <div>
             <SectionHeading eyebrow="Book an appointment" title="Simple appointments with direct clinic contact." dark />
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-200">
-              For a no-database trial version, we keep the booking flow simple: clear contact details, a form UI, and quick next-step actions.
+              The form shows how a request would work. It is not connected to the clinic, so no visit is booked.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/appointments" className="flex w-full sm:w-auto justify-center rounded-full bg-white px-5 py-3 text-center text-sm font-medium text-slate-900">
                 Book Appointment
               </Link>
-              <Link href={`tel:${clinicData.phoneRaw}`} className="flex w-full sm:w-auto justify-center rounded-full border border-white/20 px-5 py-3 text-center text-sm font-medium text-white">
+              <a href={`tel:${clinicData.phoneRaw}`} className="flex w-full sm:w-auto justify-center rounded-full border border-white/20 px-5 py-3 text-center text-sm font-medium text-white">
                 Call Now
-              </Link>
+              </a>
             </div>
           </div>
           <div className="grid gap-4">
             <div className="relative overflow-hidden rounded-[28px] bg-white/10 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[22px]">
                 <Image
-                  src={clinicData.ctaImage}
-                  alt="Happy patient consultation"
+                  src={clinicData.images.bedside}
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(15,23,42,.28))]" />
-                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800">
-                  Same-day response
-                </div>
               </div>
             </div>
-            <AppointmentCard dark />
+            <AppointmentForm dark />
           </div>
         </div>
       </section>
@@ -261,10 +256,10 @@ export default function HomePage() {
       </section>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
-        <div className="rounded-[32px] bg-[linear-gradient(160deg,#0ea5e9,#2563eb)] p-6 text-white lg:p-8">
-          <SectionHeading eyebrow="Questions?" title="Everything is designed to feel clear and reassuring." dark />
+        <div className="rounded-[32px] bg-[linear-gradient(160deg,#0369a1,#1d4ed8)] p-6 text-white lg:p-8">
+          <SectionHeading eyebrow="Questions?" title="New to CarePlus? Start here." dark />
           <p className="mt-4 text-sm leading-7 text-sky-50/90">
-            We keep the information easy to scan, so new patients can quickly understand services, doctors, and contact options.
+            Quick answers about walk-ins, booking, charges and emergencies.
           </p>
         </div>
         <div className="rounded-[32px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-8">
@@ -272,8 +267,11 @@ export default function HomePage() {
           <div className="mt-6 space-y-3">
             {clinicData.faq.map((item) => (
               <details key={item.question} className="group rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <summary className="cursor-pointer list-none text-sm font-medium text-slate-800">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-slate-800 [&::-webkit-details-marker]:hidden">
                   {item.question}
+                  <span aria-hidden="true" className="text-lg leading-none text-blue-700 group-open:rotate-45">
+                    +
+                  </span>
                 </summary>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{item.answer}</p>
               </details>
@@ -289,7 +287,7 @@ function FeatureImageCard({ title, src }: { title: string; src: string }) {
   return (
     <div className="overflow-hidden rounded-[24px] bg-white shadow-sm">
       <div className="relative aspect-[4/3]">
-        <Image src={src} alt={title} fill sizes="(max-width: 1024px) 100vw, 30vw" className="object-cover" />
+        <Image src={src} alt="" fill sizes="(max-width: 1024px) 100vw, 30vw" className="object-cover" />
       </div>
       <div className="px-4 py-3 text-sm font-medium text-slate-700">{title}</div>
     </div>
@@ -308,7 +306,7 @@ function DoctorCard({
   return (
     <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-4 shadow-sm">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-white">
-        <Image src={image} alt={name} fill sizes="(max-width: 1024px) 100vw, 26vw" className="object-cover" />
+        <Image src={image} alt="" fill sizes="(max-width: 1024px) 100vw, 26vw" className="object-cover" />
       </div>
       <h3 className="mt-4 text-base font-semibold text-slate-900">{name}</h3>
       <p className="mt-1 text-sm text-slate-600">{role}</p>
