@@ -1,25 +1,20 @@
 export const clinicData = {
-  phone: "+91 98765 43210",
-  phoneRaw: "+919876543210",
-  email: "contact@careplusclinic.in",
-  address: "Swaroop Nagar, Kanpur, Uttar Pradesh",
-  heroImage:
-    "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1800&q=80",
-  aboutPrimaryImage:
-    "https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1200&q=80",
-  aboutSecondaryImage:
-    "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=1200&q=80",
-  aboutAccentImage:
-    "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=80",
-  founderImage:
-    "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80",
-  ctaImage:
-    "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80",
+  phone: "+91 00000 00000",
+  email: "contact@careplus.example",
+  address: "Kanpur, Uttar Pradesh",
+  hours: "Monday–Saturday, 9:00 AM – 8:00 PM",
+  images: {
+    hero: "photo-1576091160550-2173dba999ef",
+    consultation: "photo-1631217868264-e5b90bb7e133",
+    bedside: "photo-1581056771107-24ca5f033842",
+    team: "photo-1579684385127-1ef15d508118",
+    room: "photo-1629909613654-28e377c37b09"
+  },
   stats: [
     { value: "10+ Years", label: "Experience" },
     { value: "15,000+", label: "Patients Treated" },
     { value: "4.9", label: "Star Rating" },
-    { value: "25+", label: "Medical Services" }
+    { value: "5", label: "Medical Services" }
   ],
   whyChooseUs: [
     "Experienced doctors",
@@ -32,27 +27,27 @@ export const clinicData = {
     {
       title: "General Consultation",
       description: "Comprehensive diagnosis and treatment for common health issues.",
-      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+      image: "photo-1576091160550-2173dba999ef"
     },
     {
       title: "Diabetes Care",
       description: "Personalized diabetes management and monitoring.",
-      image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=80"
+      image: "photo-1581056771107-24ca5f033842"
     },
     {
       title: "Preventive Health Checkups",
       description: "Routine health examinations and early disease detection.",
-      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+      image: "photo-1629909613654-28e377c37b09"
     },
     {
       title: "Cardiology Consultation",
       description: "Specialist heart care and preventive treatment.",
-      image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80"
+      image: "photo-1618939304347-e91b1f33d2ab"
     },
     {
       title: "Vaccination Services",
       description: "Immunization for children and adults.",
-      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80"
+      image: "photo-1605289982774-9a6fef564df8"
     }
   ],
   testimonials: [
@@ -88,7 +83,7 @@ export const clinicData = {
     },
     {
       question: "Do you offer emergency services?",
-      answer: "Emergency consultation is available during clinic hours."
+      answer: "No. In an emergency, call 112 or go to the nearest hospital."
     }
   ]
 } as const;

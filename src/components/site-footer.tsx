@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { navLinks } from "@/lib/nav-links";
 import { clinicData } from "@/lib/clinic-data";
 
 export function SiteFooter() {
@@ -20,13 +21,18 @@ export function SiteFooter() {
           </div>
           <div className="text-sm text-slate-200">
             <div className="font-semibold text-white">Quick Links</div>
-            <div className="mt-3 flex flex-col gap-2">
-              <Link href="/about">About</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/appointments">Appointments</Link>
-            </div>
+            <nav aria-label="Footer" className="mt-3 flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
+        <p className="mt-8 border-t border-white/15 pt-5 text-sm text-slate-200">
+          CarePlus is a fictional clinic made for a website design. Photos are stock images from Unsplash.
+        </p>
       </div>
     </footer>
   );

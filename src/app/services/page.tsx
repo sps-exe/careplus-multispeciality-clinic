@@ -1,12 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SectionHeading } from "@/components/blocks";
 import { clinicData } from "@/lib/clinic-data";
+
+export const metadata: Metadata = { title: "Services" };
 
 export default function ServicesPage() {
   return (
     <main className="mx-auto max-w-[1300px] px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-[36px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-10">
-        <SectionHeading eyebrow="Services" title="Comprehensive medical care for common and specialist needs." />
+        <SectionHeading as="h1" eyebrow="Services" title="Comprehensive medical care for common and specialist needs." />
         <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
           We keep the service list clear and practical so patients can quickly understand what the clinic handles and
           how each service helps them.
@@ -17,7 +20,7 @@ export default function ServicesPage() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-slate-100">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
@@ -27,7 +30,7 @@ export default function ServicesPage() {
               <div className="mt-4 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                 CarePlus service
               </div>
-              <h3 className="mt-3 text-lg font-semibold text-slate-900">{service.title}</h3>
+              <h2 className="mt-3 text-lg font-semibold text-slate-900">{service.title}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
             </div>
           ))}
