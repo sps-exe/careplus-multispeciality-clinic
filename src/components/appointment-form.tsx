@@ -65,7 +65,7 @@ export function AppointmentForm({ dark }: { dark?: boolean }) {
           Request Appointment
         </button>
         <p className={`text-xs leading-6 ${dark ? "text-white/80" : "text-slate-600"}`}>
-          This is a design trial. The form checks your entries but does not send or save them.
+          CarePlus is fictional. This form checks your entries but does not send or save them.
         </p>
         <p role="status" className={`text-sm font-medium ${dark ? "text-white" : "text-slate-900"}`}>
           {checked && "Your entries look complete, but nothing was sent and no appointment was booked."}

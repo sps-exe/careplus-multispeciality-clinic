@@ -1,16 +1,16 @@
 # CarePlus Multispeciality Clinic
 
-A six-page website design for a multispeciality clinic in Kanpur.
+A six-page website design for a fictional multispeciality clinic in Kanpur.
 
 **See it: https://sps-exe.github.io/careplus-multispeciality-clinic/**
 
 ![Home page with a large hero photo, booking and services buttons, and an introduction to the clinic](docs/home.webp)
 
-> This is a design trial, not the clinic's official website. Contact details, doctors, prices and reviews may not be accurate, and you cannot book an appointment here.
+> CarePlus is a fictional clinic: its doctor, reviews, numbers and contact details are invented.
 
 ## Why
 
-It is a trial build that shows how a small clinic could present its services, doctors, opening hours and location, and how an appointment request would look.
+It shows how a small clinic could present its services, doctors, opening hours and location, and how an appointment request would look.
 
 ## What it does
 
@@ -29,7 +29,7 @@ The site is built with Next.js, React and Tailwind CSS and exported as plain HTM
 | `src/lib/clinic-data.ts` | Contact details, services, reviews, questions and photos |
 | `src/app/` | One folder for each page |
 | `src/components/` | Header, footer, appointment form and shared blocks |
-| `tests/` | Checks on the finished pages: links, files and the trial notice |
+| `tests/` | Checks on the finished pages: links, files and the notice that the clinic is fictional |
 
 A push to `main` runs the checks, builds the site and publishes it to GitHub Pages.
 
@@ -49,6 +49,5 @@ Open http://localhost:3000. To run the tests, use `npm run build` and then `npm 
 ## Limits
 
 - The appointment form is not connected to anything. Nothing you type is sent or saved.
-- Photos are stock images loaded from Unsplash. They do not show the clinic, its staff or its patients.
-- The map marks the Swaroop Nagar area, not an exact address.
-- The site asks search engines not to list it, so patients do not mistake it for the real one.
+- Photos are stock images loaded from Unsplash.
+- The map marks the city of Kanpur, because the clinic has no real address.

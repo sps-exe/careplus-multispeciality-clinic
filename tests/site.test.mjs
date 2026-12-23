@@ -31,11 +31,11 @@ test("local links and assets exist, with the same letter case", () => {
   }
 });
 
-test("every page says it is not the official website and stays out of search", () => {
+test("every page says the clinic is fictional and has no call or email links", () => {
   for (const page of pages) {
     const html = readFileSync(path.join(out, page), "utf8");
-    assert.match(html, /Design trial, not the clinic(&#x27;|')s official website/, page);
-    assert.match(html, /<meta name="robots" content="noindex/, page);
+    assert.match(html, /CarePlus is a fictional clinic: its doctor, reviews, numbers and contact/, page);
+    assert.doesNotMatch(html, /href="(tel|mailto):/, page);
   }
 });
 

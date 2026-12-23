@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { clinicData } from "@/lib/clinic-data";
 import { navLinks } from "@/lib/nav-links";
 
 export function SiteHeader() {
@@ -62,12 +61,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden xl:flex items-center gap-3">
-            <a
-              href={`tel:${clinicData.phoneRaw}`}
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-            >
-              Call Now
-            </a>
             <Link
               href="/appointments"
               className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition hover:scale-[1.01]"
@@ -95,12 +88,6 @@ export function SiteHeader() {
                 </Link>
               ))}
               <div className="mt-4 flex flex-col gap-3 px-2 border-t border-slate-100 pt-4">
-                <a
-                  href={`tel:${clinicData.phoneRaw}`}
-                  className="rounded-full border border-slate-200 px-4 py-3 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-                >
-                  Call {clinicData.phone}
-                </a>
                 <Link
                   href="/appointments"
                   onClick={() => setIsMenuOpen(false)}

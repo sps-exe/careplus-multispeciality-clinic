@@ -14,13 +14,11 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sps-exe.github.io"),
   title: {
-    default: "CarePlus Multispeciality Clinic, Kanpur (design trial)",
-    template: "%s | CarePlus (design trial)"
+    default: "CarePlus Multispeciality Clinic, Kanpur (fictional demo)",
+    template: "%s | CarePlus (fictional demo)"
   },
   description:
-    "A six-page website design trial for CarePlus Multispeciality Clinic in Kanpur. Not the clinic's official website.",
-  // Keeps patients from finding the trial in search results.
-  robots: { index: false }
+    "A six-page website design for CarePlus, a fictional multispeciality clinic in Kanpur."
 };
 
 export default function RootLayout({
@@ -38,8 +36,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <aside aria-label="About this website" className="bg-amber-100 px-4 py-2.5 text-center text-sm leading-6 text-amber-950">
-          <strong>Design trial, not the clinic&apos;s official website.</strong> You cannot book here, and the contact
-          details, doctors, prices and reviews may not be accurate.
+          CarePlus is a fictional clinic: its doctor, reviews, numbers and contact
+          details are invented.
         </aside>
         <SiteHeader />
         <div id="content" tabIndex={-1} className="outline-none">

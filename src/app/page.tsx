@@ -195,8 +195,8 @@ export default function HomePage() {
           <p className="mt-4 text-sm leading-7 text-slate-600">
             Founded in 2015, CarePlus Multispeciality Clinic focuses on affordable, quality healthcare for families in Kanpur.
           </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {["MBBS", "MD Internal Medicine", "Indian Medical Association Member"].map((item) => (
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {["MBBS", "MD Internal Medicine"].map((item) => (
               <div key={item} className="rounded-2xl bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm">
                 {item}
               </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
           <SectionHeading eyebrow="Doctors" title="Experienced, approachable, and patient-focused." />
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <DoctorCard name="Dr. Arjun Mehta" role="Founder & Internal Medicine" image={clinicData.images.room} />
-            <DoctorCard name="Care Team" role="Specialist consultation support" image={clinicData.images.team} />
+            <DoctorCard name="Clinic Care Team" role="Nursing and support staff" image={clinicData.images.team} />
           </div>
         </div>
       </section>
@@ -217,15 +217,15 @@ export default function HomePage() {
           <div>
             <SectionHeading eyebrow="Book an appointment" title="Simple appointments with direct clinic contact." dark />
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-200">
-              The form shows how a request would work. It is not connected to the clinic, so no visit is booked.
+              The form shows how a request would work. Nothing is sent and no visit is booked.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/appointments" className="flex w-full sm:w-auto justify-center rounded-full bg-white px-5 py-3 text-center text-sm font-medium text-slate-900">
                 Book Appointment
               </Link>
-              <a href={`tel:${clinicData.phoneRaw}`} className="flex w-full sm:w-auto justify-center rounded-full border border-white/20 px-5 py-3 text-center text-sm font-medium text-white">
-                Call Now
-              </a>
+              <Link href="/contact" className="flex w-full sm:w-auto justify-center rounded-full border border-white/20 px-5 py-3 text-center text-sm font-medium text-white">
+                Contact Us
+              </Link>
             </div>
           </div>
           <div className="grid gap-4">
@@ -247,7 +247,7 @@ export default function HomePage() {
       </section>
 
       <section className="mt-8 rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] lg:p-8">
-        <SectionHeading eyebrow="Customer stories" title="What our patients say about CarePlus." />
+        <SectionHeading eyebrow="Sample reviews" title="How patient reviews would look." />
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {clinicData.testimonials.map((testimonial) => (
             <TestimonialCard key={testimonial.name} {...testimonial} />

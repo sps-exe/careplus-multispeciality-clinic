@@ -13,18 +13,8 @@ export default function ContactPage() {
           <SectionHeading as="h1" eyebrow="Contact" title="Easy ways for patients to reach CarePlus." />
           <div className="mt-6 space-y-4 text-sm leading-7 text-slate-600">
             <p>{clinicData.address}</p>
-            <p>
-              Phone:{" "}
-              <a className="font-medium text-blue-700" href={`tel:${clinicData.phoneRaw}`}>
-                {clinicData.phone}
-              </a>
-            </p>
-            <p>
-              Email:{" "}
-              <a className="font-medium text-blue-700" href={`mailto:${clinicData.email}`}>
-                {clinicData.email}
-              </a>
-            </p>
+            <p>Phone: {clinicData.phone}</p>
+            <p>Email: {clinicData.email}</p>
             <p>Open: {clinicData.hours}</p>
           </div>
           <div className="mt-6 overflow-hidden rounded-[24px] bg-slate-100">
@@ -43,7 +33,7 @@ export default function ContactPage() {
           <SectionHeading eyebrow="Google Maps" title={clinicData.address} />
           <div className="mt-6 overflow-hidden rounded-[24px] bg-slate-100">
             <iframe
-              title="CarePlus Multispeciality Clinic location"
+              title="Map of Kanpur"
               src={`https://www.google.com/maps?q=${encodeURIComponent(clinicData.address)}&output=embed`}
               className="h-[420px] w-full border-0"
               loading="lazy"

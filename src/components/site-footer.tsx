@@ -16,12 +16,8 @@ export function SiteFooter() {
           <div className="text-sm text-slate-200">
             <div className="font-semibold text-white">Contact</div>
             <p className="mt-3">{clinicData.address}</p>
-            <p className="mt-2">
-              <a href={`tel:${clinicData.phoneRaw}`}>{clinicData.phone}</a>
-            </p>
-            <p className="mt-2">
-              <a href={`mailto:${clinicData.email}`}>{clinicData.email}</a>
-            </p>
+            <p className="mt-2">{clinicData.phone}</p>
+            <p className="mt-2">{clinicData.email}</p>
           </div>
           <div className="text-sm text-slate-200">
             <div className="font-semibold text-white">Quick Links</div>
@@ -35,8 +31,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-8 border-t border-white/15 pt-5 text-sm text-slate-200">
-          This is a website design trial, not the clinic&apos;s official website. Photos are stock images from Unsplash and do
-          not show the clinic, its staff or its patients.
+          CarePlus is a fictional clinic made for a website design. Photos are stock images from Unsplash.
         </p>
       </div>
     </footer>

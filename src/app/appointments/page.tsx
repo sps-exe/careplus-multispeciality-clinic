@@ -30,7 +30,7 @@ export default function AppointmentsPage() {
             <div className="rounded-[24px] bg-[linear-gradient(135deg,#eff6ff,#f0fdf4)] p-5 text-sm leading-7 text-slate-600">
               <div className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">How this works</div>
               <p className="mt-3">
-                This page shows how a request would look. The form is not connected to the clinic, so no visit is
+                This page shows how a request would look. Nothing is sent and no visit is
                 booked.
               </p>
             </div>

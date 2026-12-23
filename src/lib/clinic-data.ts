@@ -1,8 +1,7 @@
 export const clinicData = {
-  phone: "+91 98765 43210",
-  phoneRaw: "+919876543210",
-  email: "contact@careplusclinic.in",
-  address: "Swaroop Nagar, Kanpur, Uttar Pradesh",
+  phone: "+91 00000 00000",
+  email: "contact@careplus.example",
+  address: "Kanpur, Uttar Pradesh",
   hours: "Monday–Saturday, 9:00 AM – 8:00 PM",
   images: {
     hero: "photo-1576091160550-2173dba999ef",
@@ -15,7 +14,7 @@ export const clinicData = {
     { value: "10+ Years", label: "Experience" },
     { value: "15,000+", label: "Patients Treated" },
     { value: "4.9", label: "Star Rating" },
-    { value: "25+", label: "Medical Services" }
+    { value: "5", label: "Medical Services" }
   ],
   whyChooseUs: [
     "Experienced doctors",
@@ -84,7 +83,7 @@ export const clinicData = {
     },
     {
       question: "Do you offer emergency services?",
-      answer: "Emergency consultation is available during clinic hours."
+      answer: "No. In an emergency, call 112 or go to the nearest hospital."
     }
   ]
 } as const;
