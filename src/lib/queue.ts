@@ -33,6 +33,9 @@ export const isIn = (doctor: Doctor, clock: Clock) =>
 /** Visits have a fixed planned length, so the time alone tells whose turn it is. */
 export const tokenAt = (doctor: Doctor, minute: number) => Math.floor((minute - doctor.start) / doctor.minutes) + 1;
 
+/** The division as it is shown in the steps. Two decimals, cut and not rounded, so 13.99 never reads as 14. */
+export const visitsText = (passed: number, minutes: number) => String(Math.floor((passed * 100) / minutes) / 100);
+
 export function openText(clock: Clock) {
   const openToday = clinic.days.includes(clock.day);
   if (openToday && clock.minute >= clinic.open && clock.minute < clinic.close) {
@@ -44,9 +47,12 @@ export function openText(clock: Clock) {
   return { open: false, text: `Closed now, opens ${dayNames[next]} at ${timeText(clinic.open)}` };
 }
 
+/** The same day next year. Dates are YYYY-MM-DD, so they compare as text. */
+export const lastDate = (now: Clock) => Number(now.date.slice(0, 4)) + 1 + now.date.slice(4);
+
 /** Times that can still be asked for. Today, the ones that have started are left out. */
 export function freeTimes(doctor: Doctor, date: string, now: Clock) {
-  if (!date || date < now.date || !doctor.days.includes(dayOf(date))) return [];
+  if (!date || date < now.date || date.length > 10 || date > lastDate(now) || !doctor.days.includes(dayOf(date))) return [];
   const times: number[] = [];
   for (let minute = doctor.start; minute < doctor.end; minute += doctor.minutes) {
     if (date > now.date || minute > now.minute) times.push(minute);
@@ -84,6 +90,7 @@ export function checkRequest(request: VisitRequest, now: Clock) {
   if (!doctor) errors.doctor = "Choose a doctor.";
   if (!request.date) errors.date = "Choose a day.";
   else if (request.date < now.date) errors.date = "This day has passed.";
+  else if (request.date.length > 10 || request.date > lastDate(now)) errors.date = "Choose a day within the next year.";
   else if (doctor && !doctor.days.includes(dayOf(request.date))) {
     errors.date = `${doctor.name} is not in on ${dayNames[dayOf(request.date)]}s. Next free day: ${dateText(nextDate(doctor, now))}.`;
   } else if (doctor && !freeTimes(doctor, request.date, now).length) {

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Doors, Timetable } from "./doors";
 import { Dots } from "./dots";
 import { clinic, doctors } from "@/lib/clinic-data";
-import { dayNames, isIn, openText, timeText, tokenAt, whenText } from "@/lib/queue";
+import { dayNames, isIn, openText, timeText, tokenAt, visitsText, whenText } from "@/lib/queue";
 import { useNow } from "@/lib/use-now";
 
 export function ClinicToday() {
@@ -36,8 +36,8 @@ export function ClinicToday() {
             </p>
             <h1>Know your turn before you leave home.</h1>
             <p className="lead">
-              CarePlus is a family clinic in Kanpur with five doctors. Take a token for a time that suits you, then come
-              when your number is near.
+              With a paper token you sit and wait, because nobody can say when your number comes up. At CarePlus in
+              Kanpur the board works it out from the clock. Take a token, then come when your number is near.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/appointments" className="button">
@@ -101,7 +101,7 @@ export function ClinicToday() {
                   </li>
                   <li>
                     One visit is planned for {doctor.minutes} minutes. {clock.minute - doctor.start} ÷ {doctor.minutes} ={" "}
-                    <b>{serving - 1} finished {serving === 2 ? "visit" : "visits"}</b>.
+                    {visitsText(clock.minute - doctor.start, doctor.minutes)}, so <b>{serving - 1} {serving === 2 ? "visit is" : "visits are"} finished</b>.
                   </li>
                   <li>
                     So token <b>{serving}</b> is with the doctor now.

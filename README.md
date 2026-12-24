@@ -24,7 +24,7 @@ In many small clinics you take a paper token and wait for an hour, because nobod
 
 ```
 token = (minutes since the doctor started ÷ minutes per visit), rounded down, + 1
-1:25 PM, started 9:00 AM, 10 minutes a visit:  265 ÷ 10 = 26 finished, token 27 is inside
+1:25 PM, started 9:00 AM, 10 minutes a visit:  265 ÷ 10 = 26.5, so 26 are finished and token 27 is inside
 ```
 
 The board and the form use the same function, so your number lights up at the time you chose.
@@ -39,6 +39,7 @@ Next.js, React, TypeScript and Tailwind CSS, exported as plain HTML files. There
 | `src/lib/clinic-data.ts` | Doctors, treatments, questions |
 | `src/components/` | Board, doors, token form, drawn portraits |
 | `tests/` | Tests for the rules above and checks on the finished pages |
+| `scripts/old-page.mjs` | Sends browsers that still hold the first version to the new one |
 
 A push to `main` runs the checks, builds the site and publishes it to GitHub Pages.
 

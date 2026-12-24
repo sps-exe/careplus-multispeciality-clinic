@@ -27,6 +27,9 @@ export default function RootLayout({
         <aside aria-label="About this website" className="notice">
           CarePlus is a fictional clinic. Its doctors, hours, fees and contact details are invented.
         </aside>
+        <noscript>
+          <p className="notice">The board and the token form need JavaScript. The timetable can be read without it.</p>
+        </noscript>
         <SiteHeader />
         <div id="content" tabIndex={-1} className="outline-none">
           {children}

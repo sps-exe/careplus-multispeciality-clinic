@@ -9,6 +9,7 @@ import {
   dayOf,
   freeTimes,
   kanpurClock,
+  lastDate,
   mobileNumber,
   nextDate,
   timeText,
@@ -103,7 +104,7 @@ export function TokenForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <label>
             Day
-            <input {...problem("date")} type="date" min={now?.date} value={request.date} onChange={(event) => change({ date: event.target.value })} />
+            <input {...problem("date")} type="date" min={now?.date} max={now ? lastDate(now) : undefined} value={request.date} onChange={(event) => change({ date: event.target.value })} />
             {message("date")}
           </label>
           <label>

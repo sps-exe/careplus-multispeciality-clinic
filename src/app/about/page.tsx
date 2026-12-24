@@ -27,7 +27,7 @@ export default function AboutPage() {
           <h2>It works out the number</h2>
           <p>Minutes since the start, divided by the visit length, gives the visits already finished. The next one is inside now.</p>
           <p className="example">
-            11:25 AM, started at 9:00 AM: 145 minutes. 145 ÷ 10 = 14 finished, so token <b>15</b> is inside.
+            11:25 AM, started at 9:00 AM: 145 minutes. 145 ÷ 10 = 14.5, so 14 are finished and token <b>15</b> is inside.
           </p>
         </li>
         <li>
