@@ -57,8 +57,10 @@ export function TokenForm() {
     if (part.date !== undefined) next.time = "";
     setRequest(next);
     setPrinted(false);
-    const dayWrong = now && part.date ? checkRequest(next, now).date : undefined;
-    setErrors((old) => ({ ...Object.fromEntries(Object.entries(old).filter(([key]) => !(key in part))), ...(part.date === undefined ? {} : { date: dayWrong }) }));
+    // A new doctor changes which days are wrong too. While a year is half typed (0002, 0020), say nothing.
+    const dayChanged = part.date !== undefined || part.doctor !== undefined;
+    const dayWrong = now && dayChanged && next.date >= "1000" ? checkRequest(next, now).date : undefined;
+    setErrors((old) => ({ ...Object.fromEntries(Object.entries(old).filter(([key]) => !(key in part))), ...(dayChanged ? { date: dayWrong } : {}) }));
   }
 
   function submit(event: React.FormEvent) {
@@ -139,7 +141,7 @@ export function TokenForm() {
       <div className="printer">
         <div className="printer-slot" aria-hidden="true" />
         <div ref={slip} tabIndex={-1} role="status" className="outline-none">
-          {printed ? (
+          {printed && times.includes(minute) ? (
             <>
               <div className="slip" key={`${request.doctor}${request.date}${request.time}`}>
                 <p className="stamp">Sample</p>

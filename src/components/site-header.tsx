@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/nav-links";
@@ -8,6 +8,7 @@ import { navLinks } from "@/lib/nav-links";
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname().replace(/(.)\/$/, "$1");
+  useEffect(() => setIsMenuOpen(false), [pathname]); // the browser's Back button changes the page too
 
   return (
     <header onKeyDown={(event) => event.key === "Escape" && setIsMenuOpen(false)} className="site-header">

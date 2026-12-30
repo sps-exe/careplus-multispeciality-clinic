@@ -17,7 +17,7 @@ export function ClinicToday() {
   const doctor =
     doctors.find((one) => one.id === picked) ?? (clock && doctors.find((one) => isIn(one, clock))) ?? doctors[0];
   const serving = clock && isIn(doctor, clock) ? tokenAt(doctor, clock.minute) : null;
-  const status = clock && openText(clock);
+  const status = now && openText(now); // the real time, also while the board shows a pretend one
   const showBusy = () => {
     setPicked(null);
     setMoved({ day: 1, minute: 13 * 60 + 25 });
@@ -62,7 +62,7 @@ export function ClinicToday() {
               {doctor.name}, room {doctor.room}
               <span>{!clock ? "Reading the clock" : serving ? doctor.work : `Not in at this time. ${whenText(doctor, clock)}`}</span>
             </p>
-            {status && !status.open && (
+            {!moved && status && !status.open && (
               <button type="button" className="board-busy" onClick={showBusy}>
                 Show me a busy Monday
               </button>
@@ -170,7 +170,7 @@ export function ClinicToday() {
           A lit window means the doctor is in{moved ? " at the time you chose above" : " right now"}.
         </p>
         <Doors clock={clock} />
-        <Timetable clock={clock} />
+        <Timetable clock={now} />
       </section>
     </>
   );
