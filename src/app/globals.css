@@ -248,3 +248,20 @@
   .site-footer :focus-visible, .door :focus-visible { outline-color: #fff; }
   @media (min-width: 50rem) { .site-footer .page { grid-template-columns: 1.6fr 1fr 1fr; } }
 }
+
+/* Scroll movement. Plain CSS: it stays still for anyone who has animations switched off, and in browsers without it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html, body { overflow-x: clip; }
+    body::after { content: ''; position: fixed; z-index: 60; pointer-events: none; top: 5px; left: 0; width: 22px; height: 22px; background: linear-gradient(#0f8a6d,#0f8a6d) center/100% 34% no-repeat, linear-gradient(#0f8a6d,#0f8a6d) center/34% 100% no-repeat; filter: drop-shadow(0 0 2px #fff); animation: scroll-mark linear both; animation-timeline: scroll(root); }
+    .page.section > h2, .page.section > .lead, .page.section > table { animation: scroll-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    ul.doors > li { animation: scroll-doors linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    ul.treatments > li:nth-child(odd) { animation: scroll-left linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    ul.treatments > li:nth-child(even) { animation: scroll-right linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes scroll-mark { to { left: calc(100% - 26px); rotate: 720deg; } }
+@keyframes scroll-rise { from { opacity: 0; translate: 0 80px; } }
+@keyframes scroll-doors { from { clip-path: inset(0 50% 0 50%); } }
+@keyframes scroll-left { from { opacity: 0; translate: -16vw 0; rotate: -3deg; } }
+@keyframes scroll-right { from { opacity: 0; translate: 16vw 0; rotate: 3deg; } }
